@@ -5,7 +5,7 @@ import { Step2QuotationDetails } from './Step2QuotationDetails';
 import { Step3LineItems } from './Step3LineItems';
 import { Step4Terms } from './Step4Terms';
 import { Step5GenerateReview } from './Step5GenerateReview';
-import { db, getNextSuggestedQuotationNo, incrementQuotationCounter } from '../../db/db';
+import { db, getNextSuggestedQuotationNo, incrementQuotationCounter, syncCustomerToBook } from '../../db/db';
 import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw, AlertTriangle } from 'lucide-react';
 
 interface QuotationWizardProps {
@@ -113,17 +113,8 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
 
   // Robust Save Quotation to Dexie DB (ensures every new quotation is saved into history)
   const handleSaveQuotation = async (): Promise<void> => {
-    // 1. Auto-save / link customer
-    if (customerName.trim()) {
-      const existingCustomer = await db.customers.where('name').equalsIgnoreCase(customerName.trim()).first();
-      if (!existingCustomer) {
-        await db.customers.add({
-          name: customerName.trim(),
-          address: customerAddress.trim(),
-          createdAt: Date.now(),
-        });
-      }
-    }
+    // 1. Auto-save / update customer in book
+    await syncCustomerToBook(customerName, customerAddress);
 
     // 2. Save or update quotation in DB history
     if (quotationId) {
@@ -206,6 +197,10 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
       return;
     }
     setStepError(null);
+
+    if (currentStep === 1) {
+      await syncCustomerToBook(customerName, customerAddress);
+    }
 
     // Auto-save whenever proceeding to the last step (Step 5)
     if (currentStep === 4) {

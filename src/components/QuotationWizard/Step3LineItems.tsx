@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { QuotationItem } from '../../types';
-import { Plus, Trash2, Layers, Sparkles, AlertCircle } from 'lucide-react';
+import { Plus, Trash2, Layers, Sparkles, AlertCircle, X, Check } from 'lucide-react';
 import { formatCurrency } from '../../utils/formatters';
 
 interface Step3LineItemsProps {
@@ -8,7 +8,9 @@ interface Step3LineItemsProps {
   onUpdateItems: (items: QuotationItem[]) => void;
 }
 
-const COMMON_PRESETS = [
+const POPULAR_ITEMS_STORAGE_KEY = 'apex_popular_items';
+
+const DEFAULT_PRESETS = [
   'VFD Control Panel 5 HP',
   'PLC Automation Panel',
   'Digital Temperature Controller',
@@ -18,10 +20,47 @@ const COMMON_PRESETS = [
   'Panel Wiring & Testing Charges',
 ];
 
+function loadPresets(): string[] {
+  try {
+    const raw = localStorage.getItem(POPULAR_ITEMS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+      }
+    }
+  } catch {
+    // fallback to defaults
+  }
+  return DEFAULT_PRESETS;
+}
+
 export const Step3LineItems: React.FC<Step3LineItemsProps> = ({
   items,
   onUpdateItems,
 }) => {
+  const [presets, setPresets] = useState<string[]>(loadPresets);
+  const [showAddPreset, setShowAddPreset] = useState(false);
+  const [newPresetName, setNewPresetName] = useState('');
+
+  const savePresets = (updated: string[]) => {
+    setPresets(updated);
+    try {
+      localStorage.setItem(POPULAR_ITEMS_STORAGE_KEY, JSON.stringify(updated));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleSaveNewPreset = () => {
+    const trimmed = newPresetName.trim();
+    if (!trimmed) return;
+    if (!presets.some((p) => p.toLowerCase() === trimmed.toLowerCase())) {
+      savePresets([...presets, trimmed]);
+    }
+    setNewPresetName('');
+    setShowAddPreset(false);
+  };
   const handleAddItem = (presetDescription?: string) => {
     // If there is only 1 item and it is empty, fill it instead of creating a 2nd item
     if (
@@ -114,7 +153,7 @@ export const Step3LineItems: React.FC<Step3LineItemsProps> = ({
           <span>Quick Add Popular Items</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {COMMON_PRESETS.map((preset) => (
+          {presets.map((preset) => (
             <button
               key={preset}
               type="button"
@@ -125,7 +164,57 @@ export const Step3LineItems: React.FC<Step3LineItemsProps> = ({
               <span>{preset}</span>
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setShowAddPreset((prev) => !prev)}
+            className="text-xs bg-[#0F2C59] hover:bg-[#1E3A8A] text-white font-semibold px-2.5 py-1 rounded-lg transition active:scale-95 flex items-center gap-1 shadow-2xs"
+          >
+            <Plus className="w-3 h-3" />
+            <span>Add New</span>
+          </button>
         </div>
+
+        {showAddPreset && (
+          <div className="mt-2.5 flex items-center gap-2 bg-white border border-sky-200 rounded-xl p-2 shadow-sm">
+            <input
+              type="text"
+              value={newPresetName}
+              onChange={(e) => setNewPresetName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleSaveNewPreset();
+                } else if (e.key === 'Escape') {
+                  setShowAddPreset(false);
+                  setNewPresetName('');
+                }
+              }}
+              placeholder="Enter new popular item name..."
+              autoFocus
+              className="flex-1 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none bg-slate-50/50"
+            />
+            <button
+              type="button"
+              onClick={handleSaveNewPreset}
+              disabled={!newPresetName.trim()}
+              className="px-3 py-1.5 rounded-lg bg-[#0F2C59] text-white text-xs font-bold hover:bg-[#1E3A8A] disabled:opacity-40 flex items-center gap-1 transition"
+            >
+              <Check className="w-3.5 h-3.5" />
+              <span>Save</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowAddPreset(false);
+                setNewPresetName('');
+              }}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+              title="Cancel"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Line Items List */}

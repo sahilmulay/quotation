@@ -295,6 +295,33 @@ export async function saveCustomer(customer: Omit<Customer, 'id'> & { id?: numbe
   }
 }
 
+export async function syncCustomerToBook(name: string, address: string): Promise<void> {
+  const trimmedName = name.trim();
+  const trimmedAddress = address.trim();
+  if (!trimmedName) return;
+
+  try {
+    const existing = await db.customers.where('name').equalsIgnoreCase(trimmedName).first();
+    if (!existing) {
+      await db.customers.add({
+        name: trimmedName,
+        address: trimmedAddress,
+        createdAt: Date.now(),
+      });
+    } else if (
+      existing.id !== undefined &&
+      (existing.address.trim() !== trimmedAddress || existing.name !== trimmedName)
+    ) {
+      await db.customers.update(existing.id, {
+        name: trimmedName,
+        address: trimmedAddress,
+      });
+    }
+  } catch (err) {
+    console.error('Error syncing customer to book:', err);
+  }
+}
+
 // Full Backup & Restore (JSON)
 export async function exportFullBackup(): Promise<AppBackup> {
   const quotations = await db.quotations.toArray();

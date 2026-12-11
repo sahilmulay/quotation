@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Customer, CompanyDetails, ProformaInvoice, QuotationItem } from '../../types';
 import { Step1Customer } from '../QuotationWizard/Step1Customer';
 import { Step3LineItems } from '../QuotationWizard/Step3LineItems';
-import { db, getNextSuggestedPiNo, incrementPiCounter } from '../../db/db';
+import { db, getNextSuggestedPiNo, incrementPiCounter, syncCustomerToBook } from '../../db/db';
 import { downloadProformaInvoicePDF } from '../../services/proformaInvoicePdfGenerator';
 import { downloadProformaInvoiceJPG, generateProformaInvoiceImageBlob } from '../../services/imageGenerator';
 import { openProformaInvoiceShareSheet } from '../../services/shareService';
@@ -87,12 +87,7 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
   };
 
   const handleSave = async (): Promise<void> => {
-    if (customerName.trim()) {
-      const existing = await db.customers.where('name').equalsIgnoreCase(customerName.trim()).first();
-      if (!existing) {
-        await db.customers.add({ name: customerName.trim(), address: customerAddress.trim(), createdAt: Date.now() });
-      }
-    }
+    await syncCustomerToBook(customerName, customerAddress);
     if (piId) {
       await db.proformaInvoices.put({ ...currentPi, id: piId, updatedAt: Date.now() });
     } else {
@@ -124,6 +119,7 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
     const check = validateStep(currentStep);
     if (!check.valid) { setStepError(check.error || 'Please complete required fields.'); return; }
     setStepError(null);
+    if (currentStep === 1) await syncCustomerToBook(customerName, customerAddress);
     if (currentStep === 4) await handleSave();
     setCurrentStep(prev => Math.min(prev + 1, totalSteps));
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -3,7 +3,7 @@ import { Customer, CompanyDetails, PurchaseOrder, QuotationItem } from '../../ty
 import { Step1Customer } from '../QuotationWizard/Step1Customer';
 import { Step3LineItems } from '../QuotationWizard/Step3LineItems';
 import { Step4Terms } from '../QuotationWizard/Step4Terms';
-import { db, getNextSuggestedPoNo, incrementPoCounter } from '../../db/db';
+import { db, getNextSuggestedPoNo, incrementPoCounter, syncCustomerToBook } from '../../db/db';
 import { downloadPurchaseOrderPDF } from '../../services/purchaseOrderPdfGenerator';
 import { downloadPurchaseOrderJPG, generatePurchaseOrderImageBlob } from '../../services/imageGenerator';
 import { openPurchaseOrderShareSheet } from '../../services/shareService';
@@ -68,12 +68,7 @@ export const PurchaseOrderWizard: React.FC<PurchaseOrderWizardProps> = ({
   };
 
   const handleSave = async (): Promise<void> => {
-    if (customerName.trim()) {
-      const existing = await db.customers.where('name').equalsIgnoreCase(customerName.trim()).first();
-      if (!existing) {
-        await db.customers.add({ name: customerName.trim(), address: customerAddress.trim(), createdAt: Date.now() });
-      }
-    }
+    await syncCustomerToBook(customerName, customerAddress);
     if (poId) {
       await db.purchaseOrders.put({ ...currentPo, id: poId, updatedAt: Date.now() });
     } else {
@@ -105,6 +100,7 @@ export const PurchaseOrderWizard: React.FC<PurchaseOrderWizardProps> = ({
     const check = validateStep(currentStep);
     if (!check.valid) { setStepError(check.error || 'Please complete required fields.'); return; }
     setStepError(null);
+    if (currentStep === 1) await syncCustomerToBook(customerName, customerAddress);
     if (currentStep === 4) await handleSave();
     setCurrentStep(prev => Math.min(prev + 1, totalSteps));
     window.scrollTo({ top: 0, behavior: 'smooth' });
