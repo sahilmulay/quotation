@@ -100,7 +100,6 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
   const validateStep = (step: number): { valid: boolean; error?: string } => {
     if (step === 1) {
       if (!customerName.trim()) return { valid: false, error: 'Please enter Customer / Company Name.' };
-      if (!customerAddress.trim()) return { valid: false, error: 'Please enter Customer Address.' };
     }
     if (step === 2) {
       if (!piNo.trim()) return { valid: false, error: 'Please enter Proforma Invoice Number.' };

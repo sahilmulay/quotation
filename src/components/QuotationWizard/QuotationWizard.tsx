@@ -157,9 +157,6 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
       if (!customerName.trim()) {
         return { valid: false, error: 'Please enter the Customer / Company Name.' };
       }
-      if (!customerAddress.trim()) {
-        return { valid: false, error: 'Please enter the Customer Address.' };
-      }
     }
 
     if (step === 2) {

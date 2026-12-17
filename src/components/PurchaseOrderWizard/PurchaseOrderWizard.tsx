@@ -81,7 +81,6 @@ export const PurchaseOrderWizard: React.FC<PurchaseOrderWizardProps> = ({
   const validateStep = (step: number): { valid: boolean; error?: string } => {
     if (step === 1) {
       if (!customerName.trim()) return { valid: false, error: 'Please enter Customer / Company Name.' };
-      if (!customerAddress.trim()) return { valid: false, error: 'Please enter Customer Address.' };
     }
     if (step === 2) {
       if (!poNo.trim()) return { valid: false, error: 'Please enter Purchase Order Number.' };

@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { CompanyDetails, Quotation, TemplateConfig } from '../../types';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import { downloadQuotationPDF, printQuotationPDF } from '../../services/pdfGenerator';
+import { generateQuotationImageBlob } from '../../services/imageGenerator';
+import { openSystemShareSheet } from '../../services/shareService';
+import { DocumentPreviewModal } from '../common/DocumentPreviewModal';
 import { db } from '../../db/db';
 import { 
   Search, 
@@ -11,7 +14,8 @@ import {
   Download, 
   Printer, 
   Plus, 
-  Calendar 
+  Calendar,
+  Eye
 } from 'lucide-react';
 
 interface QuotationListProps {
@@ -32,6 +36,11 @@ export const QuotationList: React.FC<QuotationListProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [selectedQuote, setSelectedQuote] = useState<Quotation | null>(null);
+  const [viewingQuote, setViewingQuote] = useState<Quotation | null>(null);
+
+  const generateViewingBlob = useCallback(() => {
+    return generateQuotationImageBlob(viewingQuote!, company, 'image/jpeg');
+  }, [viewingQuote, company]);
 
   const filtered = quotations.filter((q) => {
     const matchesSearch =
@@ -187,20 +196,34 @@ export const QuotationList: React.FC<QuotationListProps> = ({
               </button>
             </div>
 
-            {/* Exactly 4 Clean Action Buttons */}
+            {/* Clean Action Buttons */}
             <div className="space-y-2.5">
-              {/* 1. Edit Quotation */}
-              <button
-                type="button"
-                onClick={() => {
-                  onEditQuotation(selectedQuote);
-                  setSelectedQuote(null);
-                }}
-                className="w-full py-3.5 px-4 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition"
-              >
-                <Edit3 className="w-4 h-4 text-neutral-300" />
-                <span>Edit Quotation</span>
-              </button>
+              {/* 1. View & Edit Quotation */}
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setViewingQuote(selectedQuote);
+                    setSelectedQuote(null);
+                  }}
+                  className="py-3.5 px-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition"
+                >
+                  <Eye className="w-4 h-4 text-neutral-300" />
+                  <span>View Quotation</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onEditQuotation(selectedQuote);
+                    setSelectedQuote(null);
+                  }}
+                  className="py-3.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition"
+                >
+                  <Edit3 className="w-4 h-4 text-neutral-700" />
+                  <span>Edit Quotation</span>
+                </button>
+              </div>
 
               {/* 2. Download PDF & 3. Print PDF (Grid) */}
               <div className="grid grid-cols-2 gap-2.5">
@@ -245,6 +268,23 @@ export const QuotationList: React.FC<QuotationListProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* In-App Document Preview Modal */}
+      {viewingQuote && (
+        <DocumentPreviewModal
+          title={viewingQuote.quotationNo}
+          subtitle={viewingQuote.customerName}
+          generateImageBlob={generateViewingBlob}
+          onClose={() => setViewingQuote(null)}
+          onEdit={() => {
+            onEditQuotation(viewingQuote);
+            setViewingQuote(null);
+          }}
+          onDownloadPdf={() => downloadQuotationPDF(viewingQuote, company, template, 'full')}
+          onPrint={() => printQuotationPDF(viewingQuote, company, template, 'full')}
+          onShare={() => openSystemShareSheet(viewingQuote, company, template)}
+        />
       )}
     </div>
   );

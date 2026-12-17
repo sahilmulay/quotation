@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { CompanyDetails, ProformaInvoice } from '../../types';
 import { formatCurrency, formatDate } from '../../utils/formatters';
 import { downloadProformaInvoicePDF, printProformaInvoicePDF } from '../../services/proformaInvoicePdfGenerator';
+import { generateProformaInvoiceImageBlob } from '../../services/imageGenerator';
+import { openProformaInvoiceShareSheet } from '../../services/shareService';
+import { DocumentPreviewModal } from '../common/DocumentPreviewModal';
 import { db } from '../../db/db';
-import { Search, FileText, Edit3, Trash2, Download, Printer, Plus, Calendar } from 'lucide-react';
+import { Search, FileText, Edit3, Trash2, Download, Printer, Plus, Calendar, Eye } from 'lucide-react';
 
 interface ProformaListProps {
   proformaInvoices: ProformaInvoice[];
@@ -17,6 +20,11 @@ export const ProformaList: React.FC<ProformaListProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPi, setSelectedPi] = useState<ProformaInvoice | null>(null);
+  const [viewingPi, setViewingPi] = useState<ProformaInvoice | null>(null);
+
+  const generateViewingBlob = useCallback(() => {
+    return generateProformaInvoiceImageBlob(viewingPi!, company, 'image/jpeg');
+  }, [viewingPi, company]);
 
   const filtered = proformaInvoices.filter(p =>
     p.piNo.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -100,10 +108,16 @@ export const ProformaList: React.FC<ProformaListProps> = ({
                 className="w-8 h-8 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center font-bold text-sm">✕</button>
             </div>
             <div className="space-y-2.5">
-              <button onClick={() => { onEditPi(selectedPi); setSelectedPi(null); }}
-                className="w-full py-3.5 px-4 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
-                <Edit3 className="w-4 h-4 text-neutral-300" /><span>Edit Proforma Invoice</span>
-              </button>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button onClick={() => { setViewingPi(selectedPi); setSelectedPi(null); }}
+                  className="py-3.5 px-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                  <Eye className="w-4 h-4 text-neutral-300" /><span>View Proforma</span>
+                </button>
+                <button onClick={() => { onEditPi(selectedPi); setSelectedPi(null); }}
+                  className="py-3.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                  <Edit3 className="w-4 h-4 text-neutral-700" /><span>Edit Proforma</span>
+                </button>
+              </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <button onClick={() => { downloadProformaInvoicePDF(selectedPi, company); setSelectedPi(null); }}
                   className="py-3 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
@@ -123,6 +137,22 @@ export const ProformaList: React.FC<ProformaListProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {viewingPi && (
+        <DocumentPreviewModal
+          title={viewingPi.piNo}
+          subtitle={viewingPi.customerName}
+          generateImageBlob={generateViewingBlob}
+          onClose={() => setViewingPi(null)}
+          onEdit={() => {
+            onEditPi(viewingPi);
+            setViewingPi(null);
+          }}
+          onDownloadPdf={() => downloadProformaInvoicePDF(viewingPi, company)}
+          onPrint={() => printProformaInvoicePDF(viewingPi, company)}
+          onShare={() => openProformaInvoiceShareSheet(viewingPi, company)}
+        />
       )}
     </div>
   );
