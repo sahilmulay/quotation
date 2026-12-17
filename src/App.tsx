@@ -90,17 +90,17 @@ export function App() {
 
   if (!isInitialized) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0F2C59] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-white text-neutral-900">
         <div className="text-center space-y-3">
-          <div className="w-10 h-10 border-4 border-sky-400 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-bold text-sky-200">Starting Apex Industries App...</p>
+          <div className="w-8 h-8 border-2 border-neutral-900 border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-sm font-medium text-neutral-600">Starting Apex Industries App...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F7F7F8] flex flex-col font-sans">
       <Header />
 
       <main className="flex-1 max-w-xl w-full mx-auto px-3 sm:px-4 py-2">
@@ -112,7 +112,7 @@ export function App() {
             <div className="mb-3 pt-2">
               <button
                 onClick={() => { setActiveQuotation(null); setQuotationView('wizard'); }}
-                className="w-full py-3 bg-[#0F2C59] hover:bg-[#1E3A8A] text-white font-bold text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                className="w-full py-3 bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm rounded-2xl border border-neutral-900 flex items-center justify-center gap-2 active:scale-[0.98] transition"
               >
                 <span>＋ New Quotation</span>
               </button>
@@ -144,7 +144,7 @@ export function App() {
             <div className="mb-3 pt-2">
               <button
                 onClick={() => { setActivePo(null); setPurchaseView('wizard'); }}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                className="w-full py-3 bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm rounded-2xl border border-neutral-900 flex items-center justify-center gap-2 active:scale-[0.98] transition"
               >
                 <span>＋ New Purchase Order</span>
               </button>
@@ -174,7 +174,7 @@ export function App() {
             <div className="mb-3 pt-2">
               <button
                 onClick={() => { setActivePi(null); setProformaView('wizard'); }}
-                className="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                className="w-full py-3 bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-sm rounded-2xl border border-neutral-900 flex items-center justify-center gap-2 active:scale-[0.98] transition"
               >
                 <span>＋ New Proforma Invoice</span>
               </button>

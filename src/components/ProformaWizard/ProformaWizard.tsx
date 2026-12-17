@@ -160,30 +160,30 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
   return (
     <div className="pb-28 pt-2">
       {/* Progress Bar */}
-      <div className="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/80 mb-4">
+      <div className="bg-white rounded-2xl p-3 border border-neutral-200 mb-4">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#0F2C59]">Step {currentStep} of {totalSteps}</span>
-            <span className="text-xs text-slate-400 font-medium">• {stepLabel}</span>
+            <span className="text-xs font-bold text-neutral-900">Step {currentStep} of {totalSteps}</span>
+            <span className="text-xs text-neutral-500 font-medium">• {stepLabel}</span>
           </div>
-          <button onClick={handleReset} className="text-[11px] font-semibold text-slate-500 flex items-center gap-1 active:scale-95">
+          <button onClick={handleReset} className="text-[11px] font-semibold text-neutral-500 hover:text-neutral-900 flex items-center gap-1 active:scale-95">
             <RotateCcw className="w-3 h-3" /><span>Reset</span>
           </button>
         </div>
-        <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex gap-1 p-0.5">
+        <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
           {[1,2,3,4,5].map(step => (
             <button key={step} onClick={() => handleJump(step)}
-              className={`flex-1 h-full rounded-full transition-all duration-300 ${step <= currentStep ? 'bg-purple-600' : 'bg-slate-200 hover:bg-slate-300'}`}
+              className={`flex-1 h-full rounded-full transition-all duration-300 ${step <= currentStep ? 'bg-neutral-900' : 'bg-neutral-200 hover:bg-neutral-300'}`}
             />
           ))}
         </div>
       </div>
 
       {stepError && (
-        <div className="mb-4 bg-amber-50 border border-amber-300 text-amber-900 p-3.5 rounded-2xl text-xs font-semibold flex items-start gap-2.5">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="mb-4 bg-red-50 border border-red-200 text-red-900 p-3.5 rounded-2xl text-xs font-semibold flex items-start gap-2.5">
+          <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <div className="flex-1"><p className="font-bold">Warning</p><p className="mt-0.5">{stepError}</p></div>
-          <button onClick={() => setStepError(null)} className="text-amber-700 font-bold px-1.5">✕</button>
+          <button onClick={() => setStepError(null)} className="text-red-700 font-bold px-1.5">✕</button>
         </div>
       )}
 
@@ -200,65 +200,65 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
 
       {currentStep === 2 && (
         <div className="space-y-4">
-          <div className="flex items-center space-x-2.5 bg-purple-50 border border-purple-200 rounded-2xl p-3.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">2</div>
+          <div className="flex items-center space-x-2.5 bg-white border border-neutral-200 rounded-2xl p-3.5">
+            <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center font-bold">2</div>
             <div>
-              <h3 className="font-bold text-slate-800 text-sm">Proforma Invoice Info</h3>
-              <p className="text-xs text-slate-500">PI number, dates, and PO info</p>
+              <h3 className="font-bold text-neutral-900 text-sm">Proforma Invoice Info</h3>
+              <p className="text-xs text-neutral-500">PI number, dates, and PO info</p>
             </div>
           </div>
-          <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-4">
+          <div className="bg-white rounded-2xl p-4 border border-neutral-200 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1">
-                  <Hash className="w-3.5 h-3.5 text-purple-600" /> PI Number <span className="text-red-500">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5 flex items-center gap-1">
+                  <Hash className="w-3.5 h-3.5 text-neutral-500" /> PI Number <span className="text-red-500">*</span>
                 </label>
                 <input type="text" value={piNo} onChange={e => { setPiNo(e.target.value); if (stepError) setStepError(null); }}
                   placeholder="e.g. PI-101"
-                  className="w-full text-base font-bold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 bg-slate-50/50 outline-none" />
-                <span className="text-[11px] text-slate-400 mt-1 block">Auto-incremented</span>
+                  className="w-full text-base font-bold px-3.5 py-2.5 rounded-xl border border-neutral-300 text-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 bg-white outline-none" />
+                <span className="text-[11px] text-neutral-400 mt-1 block">Auto-incremented</span>
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-purple-600" /> PI Date <span className="text-red-500">*</span>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5 flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-neutral-500" /> PI Date <span className="text-red-500">*</span>
                 </label>
                 <input type="date" value={piDate} onChange={e => setPiDate(e.target.value)}
-                  className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 bg-slate-50/50 outline-none" />
+                  className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl border border-neutral-300 text-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 bg-white outline-none" />
               </div>
             </div>
-            <div className="border-t border-slate-100 pt-3"></div>
+            <div className="border-t border-neutral-100 pt-3"></div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1">
-                  <FileCode className="w-3.5 h-3.5 text-purple-600" /> PO No.
+                <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5 flex items-center gap-1">
+                  <FileCode className="w-3.5 h-3.5 text-neutral-500" /> PO No.
                 </label>
                 <input type="text" value={refNo} onChange={e => setRefNo(e.target.value)}
                   placeholder="e.g. PO-101"
-                  className="w-full text-sm font-medium px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 bg-slate-50/50 outline-none" />
+                  className="w-full text-sm font-medium px-3.5 py-2.5 rounded-xl border border-neutral-300 text-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 bg-white outline-none" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-purple-600" /> PO Date
+                <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1.5 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-neutral-500" /> PO Date
                 </label>
                 <input type="date" value={refDate} onChange={e => setRefDate(e.target.value)}
-                  className="w-full text-sm font-medium px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-purple-500 bg-slate-50/50 outline-none" />
+                  className="w-full text-sm font-medium px-3.5 py-2.5 rounded-xl border border-neutral-300 text-neutral-900 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 bg-white outline-none" />
               </div>
             </div>
           </div>
 
           {/* Bank Details Preview */}
-          <div className="bg-purple-50 border border-purple-200 rounded-2xl p-3.5">
+          <div className="bg-white border border-neutral-200 rounded-2xl p-3.5">
             <div className="flex items-center gap-2 mb-2">
-              <Landmark className="w-4 h-4 text-purple-600" />
-              <span className="text-xs font-bold text-purple-800">Company Bank Details (Included in Proforma)</span>
+              <Landmark className="w-4 h-4 text-neutral-600" />
+              <span className="text-xs font-bold text-neutral-900">Company Bank Details (Included in Proforma)</span>
             </div>
-            <div className="text-xs text-slate-700 space-y-1">
+            <div className="text-xs text-neutral-700 space-y-1">
               <div><span className="font-semibold">Bank:</span> {company.bankName || 'State Bank of India'}</div>
               <div><span className="font-semibold">Account No:</span> {company.accountNo || '-'}</div>
               <div><span className="font-semibold">IFSC:</span> {company.ifscCode || '-'}</div>
               <div><span className="font-semibold">Branch:</span> {company.branchName || '-'}</div>
             </div>
-            <p className="text-[10px] text-purple-600 mt-2">These details are shown in the official document & PDF. Update anytime in the Settings tab.</p>
+            <p className="text-[10px] text-neutral-500 mt-2">These details are shown in the official document & PDF. Update anytime in the Settings tab.</p>
           </div>
         </div>
       )}
@@ -270,39 +270,39 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
       {currentStep === 4 && (
         <div className="space-y-4">
           {/* Banner */}
-          <div className="flex items-center space-x-2.5 bg-purple-50 border border-purple-200 rounded-2xl p-3.5">
-            <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">
+          <div className="flex items-center space-x-2.5 bg-white border border-neutral-200 rounded-2xl p-3.5">
+            <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center font-bold">
               4
             </div>
             <div>
-              <h3 className="font-bold text-slate-800 text-sm">Financial Adjustments & Tax</h3>
-              <p className="text-xs text-slate-500">Packaging, Discount %, Balance Sub Total & GST</p>
+              <h3 className="font-bold text-neutral-900 text-sm">Financial Adjustments & Tax</h3>
+              <p className="text-xs text-neutral-500">Packaging, Discount %, Balance Sub Total & GST</p>
             </div>
           </div>
 
           {/* Simple Clean White Financial Breakdown Card */}
-          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-neutral-200 space-y-4">
             {/* Row 1: Line Items Total */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+                <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500 block">
                   1. Line Items Total (Basic)
                 </span>
-                <span className="text-[11px] text-slate-400">Sum of all products added</span>
+                <span className="text-[11px] text-neutral-400">Sum of all products added</span>
               </div>
-              <span className="text-base font-extrabold text-slate-900">
+              <span className="text-base font-bold text-neutral-900">
                 ₹{formatCurrency(subtotal)}
               </span>
             </div>
 
             {/* Row 2: Add Packaging, Forwarding, Freight */}
-            <div className="space-y-1.5 border-b border-slate-100 pb-3.5">
+            <div className="space-y-1.5 border-b border-neutral-100 pb-3.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 text-purple-600" />
+                <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700 flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5 text-neutral-500" />
                   <span>2. Add : Packaging, Forwarding, Freight (₹)</span>
                 </label>
-                <span className="text-sm font-bold text-emerald-700">
+                <span className="text-sm font-bold text-neutral-900">
                   + ₹{formatCurrency(packagingFreightAmount)}
                 </span>
               </div>
@@ -313,7 +313,7 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
                 value={packagingFreightAmount || ''}
                 onChange={(e) => setPackagingFreightAmount(Math.max(0, parseFloat(e.target.value) || 0))}
                 placeholder="e.g. 500"
-                className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-purple-500 focus:bg-white outline-none transition"
+                className="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 outline-none transition"
               />
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {[0, 250, 500, 1000, 1500].map((amt) => (
@@ -321,10 +321,10 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
                     key={amt}
                     type="button"
                     onClick={() => setPackagingFreightAmount(amt)}
-                    className={`text-[11px] px-2.5 py-1 rounded-lg font-bold border transition ${
+                    className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold border transition ${
                       packagingFreightAmount === amt
-                        ? 'bg-purple-100 border-purple-400 text-purple-900 shadow-xs'
-                        : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-neutral-900 border-neutral-900 text-white'
+                        : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
                     }`}
                   >
                     ₹{amt}
@@ -334,17 +334,17 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
             </div>
 
             {/* Row 3: Less Deductions / Discount in % */}
-            <div className="space-y-1.5 border-b border-slate-100 pb-3.5">
+            <div className="space-y-1.5 border-b border-neutral-100 pb-3.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-purple-600" />
+                <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700 flex items-center gap-1.5">
+                  <Tag className="w-3.5 h-3.5 text-neutral-500" />
                   <span>3. Less : Deductions / Discount (%)</span>
                 </label>
                 <div className="text-right">
-                  <span className="text-sm font-bold text-rose-600">
+                  <span className="text-sm font-bold text-neutral-900">
                     - ₹{formatCurrency(discountAmount)}
                   </span>
-                  <span className="text-[10px] text-slate-400 block font-medium">
+                  <span className="text-[10px] text-neutral-400 block font-medium">
                     ({discountPercent}% of ₹{formatCurrency(subtotal)})
                   </span>
                 </div>
@@ -358,9 +358,9 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
                   value={discountPercent || ''}
                   onChange={(e) => setDiscountPercent(Math.min(100, Math.max(0, parseFloat(e.target.value) || 0)))}
                   placeholder="Enter discount % (e.g. 5)"
-                  className="w-full text-sm font-semibold px-3.5 py-2.5 pr-8 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-purple-500 focus:bg-white outline-none transition"
+                  className="w-full text-sm font-semibold px-3.5 py-2.5 pr-8 rounded-xl bg-white border border-neutral-300 text-neutral-900 placeholder-neutral-400 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 outline-none transition"
                 />
-                <span className="absolute right-3.5 top-2.5 text-xs font-bold text-slate-400">%</span>
+                <span className="absolute right-3.5 top-2.5 text-xs font-bold text-neutral-400">%</span>
               </div>
               <div className="flex flex-wrap gap-1.5 pt-0.5">
                 {[0, 2, 5, 7.5, 10, 15].map((pct) => (
@@ -368,10 +368,10 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
                     key={pct}
                     type="button"
                     onClick={() => setDiscountPercent(pct)}
-                    className={`text-[11px] px-2.5 py-1 rounded-lg font-bold border transition ${
+                    className={`text-[11px] px-2.5 py-1 rounded-lg font-semibold border transition ${
                       discountPercent === pct
-                        ? 'bg-purple-100 border-purple-400 text-purple-900 shadow-xs'
-                        : 'bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200'
+                        ? 'bg-neutral-900 border-neutral-900 text-white'
+                        : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
                     }`}
                   >
                     {pct}%
@@ -381,28 +381,28 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
             </div>
 
             {/* Row 4: Balance Sub. Total */}
-            <div className="flex items-center justify-between bg-slate-50 px-3.5 py-3 rounded-xl border border-slate-200">
+            <div className="flex items-center justify-between bg-neutral-50 px-3.5 py-3 rounded-xl border border-neutral-200">
               <div>
-                <span className="text-xs font-bold text-slate-800 block">
+                <span className="text-xs font-bold text-neutral-800 block">
                   4. Balance Sub. Total
                 </span>
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] text-neutral-500">
                   Basic + Pkg/Freight - Discount
                 </span>
               </div>
-              <span className="text-base font-extrabold text-slate-900 tracking-tight">
+              <span className="text-base font-bold text-neutral-900 tracking-tight">
                 ₹{formatCurrency(balanceSubTotal)}
               </span>
             </div>
 
             {/* Row 5: GST Selection & Amount */}
-            <div className="space-y-2 border-b border-slate-100 pb-3.5">
+            <div className="space-y-2 border-b border-neutral-100 pb-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                  <Percent className="w-3.5 h-3.5 text-purple-600" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-neutral-700 flex items-center gap-1.5">
+                  <Percent className="w-3.5 h-3.5 text-neutral-500" />
                   <span>5. Add : GST Tax ({gstRate}%)</span>
                 </span>
-                <span className="text-sm font-bold text-purple-700">
+                <span className="text-sm font-bold text-neutral-900">
                   + ₹{formatCurrency(gstAmount)}
                 </span>
               </div>
@@ -412,10 +412,10 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
                     key={rate}
                     type="button"
                     onClick={() => setGstRate(rate)}
-                    className={`py-2 rounded-xl text-xs font-bold border transition ${
+                    className={`py-2 rounded-xl text-xs font-semibold border transition ${
                       gstRate === rate
-                        ? 'bg-purple-600 border-purple-600 text-white shadow-xs'
-                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                        ? 'bg-neutral-900 border-neutral-900 text-white'
+                        : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
                     }`}
                   >
                     {rate}%
@@ -425,20 +425,20 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
             </div>
 
             {/* Row 6: GRAND TOTAL */}
-            <div className="bg-purple-50/80 border border-purple-200/90 rounded-2xl p-4 flex items-baseline justify-between">
+            <div className="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 flex items-baseline justify-between">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-purple-900 block">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-900 block">
                   6. GRAND TOTAL
                 </span>
-                <span className="text-[11px] text-purple-800/90 italic line-clamp-2 max-w-[210px] mt-0.5">
+                <span className="text-[11px] text-neutral-500 italic line-clamp-2 max-w-[210px] mt-0.5">
                   {numberToWordsIndian(grandTotal)}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-black text-purple-950 tracking-tight">
+                <span className="text-2xl font-bold text-neutral-900 tracking-tight">
                   ₹{formatCurrency(grandTotal)}
                 </span>
-                <span className="block text-[10px] text-purple-700 font-semibold mt-0.5">
+                <span className="block text-[10px] text-neutral-500 font-medium mt-0.5">
                   Inclusive of GST
                 </span>
               </div>
@@ -455,18 +455,18 @@ export const ProformaWizard: React.FC<ProformaWizardProps> = ({
       <div className="mt-6 flex items-center justify-between gap-3 pt-2">
         {currentStep > 1 && (
           <button onClick={handlePrev}
-            className="flex-1 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-2xl shadow-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+            className="flex-1 py-3.5 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-800 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition">
             <ArrowLeft className="w-4 h-4" /><span>Previous Step</span>
           </button>
         )}
         {currentStep < totalSteps ? (
           <button onClick={handleNext}
-            className="flex-1 py-3.5 font-bold text-xs rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition bg-purple-600 hover:bg-purple-700 text-white">
+            className="flex-1 py-3.5 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition bg-neutral-900 hover:bg-neutral-800 text-white">
             <span>Next Step ({currentStep + 1}/{totalSteps})</span><ArrowRight className="w-4 h-4" />
           </button>
         ) : (
           <button onClick={async () => { await handleSave(); onFinish(); }}
-            className="flex-1 py-3.5 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition">
+            className="flex-1 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition">
             <CheckCircle2 className="w-4 h-4" /><span>Save & Finish</span>
           </button>
         )}
@@ -546,23 +546,23 @@ const PiStep5Generate: React.FC<PiStep5Props> = ({ pi, company, onSave }) => {
   return (
     <div className="space-y-4">
       {/* Banner */}
-      <div className="flex items-center justify-between bg-purple-50 border border-purple-200 rounded-2xl p-3.5">
+      <div className="flex items-center justify-between bg-white border border-neutral-200 rounded-2xl p-3.5">
         <div className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">5</div>
+          <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center font-bold">5</div>
           <div>
-            <h3 className="font-bold text-slate-800 text-sm">Download & Share Proforma Invoice</h3>
-            <p className="text-xs text-slate-500">Auto-saved to Proforma Invoices • Includes Bank Details</p>
+            <h3 className="font-bold text-neutral-900 text-sm">Download & Share Proforma Invoice</h3>
+            <p className="text-xs text-neutral-500">Auto-saved to Proforma Invoices • Includes Bank Details</p>
           </div>
         </div>
-        <span className={`px-2.5 py-1 text-xs font-extrabold rounded-full border flex items-center gap-1 ${isSaved ? 'bg-purple-100 text-purple-800 border-purple-300' : 'bg-sky-100 text-sky-800 border-sky-300'}`}>
+        <span className={`px-2.5 py-1 text-xs font-semibold rounded-full border flex items-center gap-1 ${isSaved ? 'bg-neutral-100 text-neutral-800 border-neutral-200' : 'bg-neutral-50 text-neutral-600 border-neutral-200'}`}>
           <FileCheck className="w-3.5 h-3.5" /><span>{isSaved ? 'Auto-Saved' : 'Saving...'}</span>
         </span>
       </div>
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="bg-purple-50 border border-purple-300 text-purple-950 p-3 rounded-xl text-xs font-bold flex items-center gap-2 animate-in fade-in duration-150 shadow-xs">
-          <Check className="w-4 h-4 text-purple-600 shrink-0" />
+        <div className="bg-neutral-100 border border-neutral-300 text-neutral-900 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-150">
+          <Check className="w-4 h-4 text-neutral-900 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -572,41 +572,41 @@ const PiStep5Generate: React.FC<PiStep5Props> = ({ pi, company, onSave }) => {
         <button
           type="button"
           onClick={handleShare}
-          className="py-3.5 px-3 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+          className="py-3.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
         >
-          <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-purple-100 shrink-0" />
+          <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 shrink-0" />
           <span>Share Proforma</span>
         </button>
 
         <button
           type="button"
           onClick={handleDownloadPhotoAndPDF}
-          className="py-3.5 px-3 bg-[#0F2C59] hover:bg-[#1E3A8A] text-white rounded-2xl font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+          className="py-3.5 px-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
         >
-          <FileDown className="w-4 h-4 sm:w-5 sm:h-5 text-sky-300 shrink-0" />
+          <FileDown className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-300 shrink-0" />
           <span>Download PDF</span>
         </button>
       </div>
 
       {/* Preview Section Header */}
-      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 px-1 pt-1">
-        <Eye className="w-4 h-4 text-purple-600" />
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-600 px-1 pt-1">
+        <Eye className="w-4 h-4 text-neutral-500" />
         <span>Proforma Invoice Preview</span>
       </div>
 
       {/* Visual Document Preview */}
       {previewImageUrl ? (
-        <div className="bg-white rounded-2xl border-2 border-slate-300 overflow-hidden shadow-lg p-1 sm:p-2">
+        <div className="bg-white rounded-2xl border border-neutral-300 overflow-hidden p-1 sm:p-2">
           <img
             src={previewImageUrl}
             alt="Proforma Invoice Preview"
-            className="w-full h-auto rounded-xl shadow-xs object-contain"
+            className="w-full h-auto rounded-xl object-contain"
           />
         </div>
       ) : (
-        <div className="bg-white rounded-2xl p-12 text-center text-slate-400 border border-slate-200">
-          <div className="w-8 h-8 border-3 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-          <p className="text-xs font-semibold text-slate-600">Generating crisp proforma invoice preview...</p>
+        <div className="bg-white rounded-2xl p-12 text-center text-neutral-400 border border-neutral-200">
+          <div className="w-8 h-8 border-2 border-neutral-900 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+          <p className="text-xs font-semibold text-neutral-600">Generating crisp proforma invoice preview...</p>
         </div>
       )}
     </div>

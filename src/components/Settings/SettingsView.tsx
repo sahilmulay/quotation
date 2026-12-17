@@ -107,46 +107,46 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   const inputClass =
-    'w-full text-sm px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition';
-  const labelClass = 'block text-xs font-semibold text-slate-600 mb-1';
+    'w-full text-sm px-3 py-2.5 rounded-xl border border-neutral-300 bg-white text-neutral-900 placeholder-neutral-400 focus:ring-1 focus:ring-neutral-900 focus:border-neutral-900 outline-none transition';
+  const labelClass = 'block text-xs font-semibold text-neutral-600 mb-1';
 
   return (
     <form onSubmit={handleSave} className="space-y-3 pb-24 pt-2">
       {/* Status Toast */}
       {(saveSuccess || backupMsg) && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="bg-neutral-100 border border-neutral-300 text-neutral-900 px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+          <Check className="w-4 h-4 text-neutral-900 shrink-0" />
           <span>{backupMsg || 'Settings saved successfully.'}</span>
         </div>
       )}
 
       {/* 1. Company Details */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('company')}
-          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/60 transition"
+          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-neutral-50 transition"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0F2C59] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-800 flex items-center justify-center shrink-0">
               <Building2 className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-bold text-slate-800">Company Profile</div>
-              <div className="text-xs text-slate-500 truncate">
+              <div className="text-sm font-bold text-neutral-900">Company Profile</div>
+              <div className="text-xs text-neutral-500 truncate">
                 {formData.name || 'Set company name & letterhead'}
               </div>
             </div>
           </div>
           {openSection === 'company' ? (
-            <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronUp className="w-4 h-4 text-neutral-400 shrink-0" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0" />
           )}
         </button>
 
         {openSection === 'company' && (
-          <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3">
+          <div className="px-4 pb-4 pt-2 border-t border-neutral-100 space-y-3">
             <div>
               <label className={labelClass}>Company Name *</label>
               <input
@@ -215,12 +215,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 pt-1 cursor-pointer text-xs font-medium text-slate-700 select-none">
+            <label className="flex items-center gap-2.5 pt-1 cursor-pointer text-xs font-medium text-neutral-700 select-none">
               <input
                 type="checkbox"
                 checked={formData.showStamp}
                 onChange={(e) => updateField('showStamp', e.target.checked)}
-                className="w-4 h-4 rounded text-sky-600 focus:ring-sky-500"
+                className="w-4 h-4 rounded text-neutral-900 focus:ring-neutral-900 accent-neutral-900"
               />
               <span>Show official stamp & seal on PDFs</span>
             </label>
@@ -229,32 +229,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* 2. Document Numbering */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('numbering')}
-          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/60 transition"
+          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-neutral-50 transition"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0F2C59] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-800 flex items-center justify-center shrink-0">
               <Hash className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-bold text-slate-800">Document Numbering</div>
-              <div className="text-xs text-slate-500 truncate">
+              <div className="text-sm font-bold text-neutral-900">Document Numbering</div>
+              <div className="text-xs text-neutral-500 truncate">
                 {formData.quotePrefix}{formData.nextQuoteNumber} • {formData.poPrefix || 'PO-'}{formData.nextPoNumber || 101} • {formData.piPrefix || 'PI-'}{formData.nextPiNumber || 101}
               </div>
             </div>
           </div>
           {openSection === 'numbering' ? (
-            <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronUp className="w-4 h-4 text-neutral-400 shrink-0" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0" />
           )}
         </button>
 
         {openSection === 'numbering' && (
-          <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3">
+          <div className="px-4 pb-4 pt-2 border-t border-neutral-100 space-y-3">
             {/* Quotation */}
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -328,32 +328,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* 3. Bank Details */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('bank')}
-          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/60 transition"
+          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-neutral-50 transition"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0F2C59] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-800 flex items-center justify-center shrink-0">
               <Landmark className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-bold text-slate-800">Bank Details</div>
-              <div className="text-xs text-slate-500 truncate">
+              <div className="text-sm font-bold text-neutral-900">Bank Details</div>
+              <div className="text-xs text-neutral-500 truncate">
                 {formData.bankName ? `${formData.bankName}${formData.ifscCode ? ` • ${formData.ifscCode}` : ''}` : 'Shown on Proforma Invoice PDF'}
               </div>
             </div>
           </div>
           {openSection === 'bank' ? (
-            <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronUp className="w-4 h-4 text-neutral-400 shrink-0" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0" />
           )}
         </button>
 
         {openSection === 'bank' && (
-          <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3">
+          <div className="px-4 pb-4 pt-2 border-t border-neutral-100 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={labelClass}>Bank Name</label>
@@ -401,49 +401,49 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* 4. Backup & Restore */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <button
           type="button"
           onClick={() => toggleSection('backup')}
-          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/60 transition"
+          className="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-neutral-50 transition"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0F2C59] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-neutral-100 text-neutral-800 flex items-center justify-center shrink-0">
               <Database className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-bold text-slate-800">Backup & Restore</div>
-              <div className="text-xs text-slate-500">Export or restore offline app data</div>
+              <div className="text-sm font-bold text-neutral-900">Backup & Restore</div>
+              <div className="text-xs text-neutral-500">Export or restore offline app data</div>
             </div>
           </div>
           {openSection === 'backup' ? (
-            <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronUp className="w-4 h-4 text-neutral-400 shrink-0" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-neutral-400 shrink-0" />
           )}
         </button>
 
         {openSection === 'backup' && (
-          <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-3">
-            <p className="text-xs text-slate-500">
+          <div className="px-4 pb-4 pt-2 border-t border-neutral-100 space-y-3">
+            <p className="text-xs text-neutral-500">
               Save a copy of your quotations, customers, and settings, or restore from a previous backup file.
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={handleExportBackup}
-                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 active:scale-95 transition"
+                className="py-2.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 active:scale-95 transition"
               >
-                <Download className="w-4 h-4 text-[#0F2C59]" />
+                <Download className="w-4 h-4 text-neutral-700" />
                 <span>Export Data</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 active:scale-95 transition"
+                className="py-2.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 active:scale-95 transition"
               >
-                <Upload className="w-4 h-4 text-[#0F2C59]" />
+                <Upload className="w-4 h-4 text-neutral-700" />
                 <span>Restore Data</span>
               </button>
               <input
@@ -461,12 +461,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Unified Save Button */}
       <button
         type="submit"
-        className={`w-full py-3.5 rounded-2xl font-bold text-sm shadow-sm flex items-center justify-center gap-2 active:scale-[0.99] transition ${
+        className={`w-full py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition ${
           saveSuccess
-            ? 'bg-emerald-600 text-white'
+            ? 'bg-neutral-900 text-white'
             : hasChanges
-              ? 'bg-[#0F2C59] hover:bg-[#1E3A8A] text-white'
-              : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              ? 'bg-neutral-900 hover:bg-neutral-800 text-white'
+              : 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
         }`}
       >
         {saveSuccess ? (

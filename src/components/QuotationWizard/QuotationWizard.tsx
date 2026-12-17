@@ -239,13 +239,13 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
   return (
     <div className="pb-28 pt-2">
       {/* Top Progress Step Bar */}
-      <div className="bg-white rounded-2xl p-3 shadow-xs border border-slate-200/80 mb-4">
+      <div className="bg-white rounded-2xl p-3 border border-neutral-200 mb-4">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#0F2C59]">
+            <span className="text-xs font-bold text-neutral-900">
               Step {currentStep} of {totalSteps}
             </span>
-            <span className="text-xs text-slate-400 font-medium">
+            <span className="text-xs text-neutral-500 font-medium">
               • {currentStep === 1 && 'Customer'}
               {currentStep === 2 && 'Quotation Info'}
               {currentStep === 3 && 'Line Items'}
@@ -257,7 +257,7 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
           <button
             type="button"
             onClick={handleResetForm}
-            className="text-[11px] font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1 active:scale-95"
+            className="text-[11px] font-semibold text-neutral-500 hover:text-neutral-900 flex items-center gap-1 active:scale-95"
             title="Reset Form"
           >
             <RotateCcw className="w-3 h-3" />
@@ -266,14 +266,14 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
         </div>
 
         {/* Clickable Progress Line */}
-        <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex gap-1 p-0.5">
+        <div className="w-full bg-neutral-100 h-2 rounded-full overflow-hidden flex gap-1 p-0.5">
           {[1, 2, 3, 4, 5].map((step) => (
             <button
               key={step}
               type="button"
               onClick={() => handleStepJump(step)}
               className={`flex-1 h-full rounded-full transition-all duration-300 cursor-pointer ${
-                step <= currentStep ? 'bg-[#0F2C59]' : 'bg-slate-200 hover:bg-slate-300'
+                step <= currentStep ? 'bg-neutral-900' : 'bg-neutral-200 hover:bg-neutral-300'
               }`}
               title={`Jump to Step ${step}`}
             />
@@ -283,16 +283,16 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
 
       {/* Validation Warning Alert */}
       {stepError && (
-        <div className="mb-4 bg-amber-50 border border-amber-300 text-amber-900 p-3.5 rounded-2xl text-xs font-semibold flex items-start gap-2.5 shadow-xs animate-in fade-in duration-200">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="mb-4 bg-red-50 border border-red-200 text-red-900 p-3.5 rounded-2xl text-xs font-semibold flex items-start gap-2.5 animate-in fade-in duration-200">
+          <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <div className="flex-1">
-            <p className="font-bold text-amber-950">Warning: Incomplete Information</p>
-            <p className="mt-0.5 text-amber-800">{stepError}</p>
+            <p className="font-bold text-red-950">Warning: Incomplete Information</p>
+            <p className="mt-0.5 text-red-800">{stepError}</p>
           </div>
           <button
             type="button"
             onClick={() => setStepError(null)}
-            className="text-amber-700 hover:text-amber-900 font-bold px-1.5"
+            className="text-red-700 hover:text-red-900 font-bold px-1.5"
           >
             ✕
           </button>
@@ -387,7 +387,7 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
           <button
             type="button"
             onClick={handlePrevStep}
-            className="flex-1 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-2xl shadow-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
+            className="flex-1 py-3.5 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-800 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Previous Step</span>
@@ -398,10 +398,10 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
           <button
             type="button"
             onClick={handleNextStep}
-            className={`flex-1 py-3.5 font-bold text-xs rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition ${
+            className={`flex-1 py-3.5 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition ${
               isCurrentStepValid
-                ? 'bg-[#0F2C59] hover:bg-[#1E3A8A] text-white cursor-pointer'
-                : 'bg-slate-300 text-slate-600 cursor-pointer'
+                ? 'bg-neutral-900 hover:bg-neutral-800 text-white cursor-pointer'
+                : 'bg-neutral-200 text-neutral-500 cursor-pointer'
             }`}
           >
             <span>Next Step ({currentStep + 1}/{totalSteps})</span>
@@ -414,7 +414,7 @@ export const QuotationWizard: React.FC<QuotationWizardProps> = ({
               await handleSaveQuotation();
               onFinish();
             }}
-            className="flex-1 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition"
+            className="flex-1 py-3.5 bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 active:scale-95 transition"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Save & Finish</span>

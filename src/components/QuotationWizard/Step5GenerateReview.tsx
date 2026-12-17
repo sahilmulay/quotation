@@ -98,22 +98,22 @@ export const Step5GenerateReview: React.FC<Step5GenerateReviewProps> = ({
   return (
     <div className="space-y-4">
       {/* Banner */}
-      <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+      <div className="flex items-center justify-between bg-white border border-neutral-200 rounded-2xl p-3.5">
         <div className="flex items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+          <div className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center font-bold">
             5
           </div>
           <div>
-            <h3 className="font-bold text-slate-800 text-sm">Download & Share Quotation</h3>
-            <p className="text-xs text-slate-500">Auto-saved to Quotations • Download as PDF & Photo</p>
+            <h3 className="font-bold text-neutral-900 text-sm">Download & Share Quotation</h3>
+            <p className="text-xs text-neutral-500">Auto-saved to Quotations • Download as PDF & Photo</p>
           </div>
         </div>
 
         <span
-          className={`px-2.5 py-1 text-xs font-extrabold rounded-full border flex items-center gap-1 ${
+          className={`px-2.5 py-1 text-xs font-semibold rounded-full border flex items-center gap-1 ${
             isSaved
-              ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-              : 'bg-sky-100 text-sky-800 border-sky-300'
+              ? 'bg-neutral-100 text-neutral-800 border-neutral-200'
+              : 'bg-neutral-50 text-neutral-600 border-neutral-200'
           }`}
         >
           <FileCheck className="w-3.5 h-3.5" />
@@ -123,8 +123,8 @@ export const Step5GenerateReview: React.FC<Step5GenerateReviewProps> = ({
 
       {/* Success Toast */}
       {toastMessage && (
-        <div className="bg-emerald-50 border border-emerald-300 text-emerald-950 p-3 rounded-xl text-xs font-bold flex items-center gap-2 animate-in fade-in duration-150 shadow-xs">
-          <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+        <div className="bg-neutral-100 border border-neutral-300 text-neutral-900 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-150">
+          <Check className="w-4 h-4 text-neutral-900 shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -134,41 +134,41 @@ export const Step5GenerateReview: React.FC<Step5GenerateReviewProps> = ({
         <button
           type="button"
           onClick={handleShare}
-          className="py-3.5 px-3 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+          className="py-3.5 px-3 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-900 rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
         >
-          <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-sky-100 shrink-0" />
+          <Share2 className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-700 shrink-0" />
           <span>Share Quote</span>
         </button>
 
         <button
           type="button"
           onClick={handleDownloadPhotoAndPDF}
-          className="py-3.5 px-3 bg-[#0F2C59] hover:bg-[#1E3A8A] text-white rounded-2xl font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition"
+          className="py-3.5 px-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-2xl font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition"
         >
-          <FileDown className="w-4 h-4 sm:w-5 sm:h-5 text-sky-300 shrink-0" />
+          <FileDown className="w-4 h-4 sm:w-5 sm:h-5 text-neutral-300 shrink-0" />
           <span>Download PDF</span>
         </button>
       </div>
 
       {/* Preview Section Header */}
-      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 px-1 pt-1">
-        <Eye className="w-4 h-4 text-sky-600" />
+      <div className="flex items-center gap-1.5 text-xs font-semibold text-neutral-600 px-1 pt-1">
+        <Eye className="w-4 h-4 text-neutral-500" />
         <span>Quotation Preview</span>
       </div>
 
       {/* Crystal Clear 100% Mobile Compatible Preview */}
       {previewImageUrl ? (
-        <div className="bg-white rounded-2xl border-2 border-slate-300 overflow-hidden shadow-lg p-1 sm:p-2">
+        <div className="bg-white rounded-2xl border border-neutral-300 overflow-hidden p-1 sm:p-2">
           <img
             src={previewImageUrl}
             alt="Quotation Preview"
-            className="w-full h-auto rounded-xl shadow-xs object-contain"
+            className="w-full h-auto rounded-xl object-contain"
           />
         </div>
       ) : (
-        <div className="bg-white rounded-2xl p-12 text-center text-slate-400 border border-slate-200">
-          <div className="w-8 h-8 border-3 border-sky-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-          <p className="text-xs font-semibold text-slate-600">Generating crisp quotation preview...</p>
+        <div className="bg-white rounded-2xl p-12 text-center text-neutral-400 border border-neutral-200">
+          <div className="w-8 h-8 border-2 border-neutral-900 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+          <p className="text-xs font-semibold text-neutral-600">Generating crisp quotation preview...</p>
         </div>
       )}
     </div>

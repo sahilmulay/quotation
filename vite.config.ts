@@ -21,7 +21,7 @@ export default defineConfig({
         name: 'Apex Industries',
         short_name: 'Apex Industries',
         description: 'Apex Industries Quotation & Proforma Generator',
-        theme_color: '#0F2C59',
+        theme_color: '#FFFFFF',
         background_color: '#FFFFFF',
         display: 'standalone',
         orientation: 'portrait',
